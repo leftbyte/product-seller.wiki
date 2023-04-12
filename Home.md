@@ -38,9 +38,19 @@ We do not support authentication, encryption, or safelists. Input will be saniti
 
 # Design
 
+We will prioritize search results as the main feature. Input and editing of Product(s) will have lower performance guarantees. For the API architecture, we will be using gRPC (as opposed to REST or GraphQL) as an exercise in learning and using Twirp.
+
+```mermaid
+flowchart TD
+  A[User] <--> B[Browser];
+  B <- gRPC/Internet -> C[API]
+  C <--> D[ProductAPI]
+  D <--> E[ProductDB]
+```
+
 ## RPC framework
 [Twirp](https://twitchtv.github.io/twirp/docs/intro.html) and protobuf
 
 ## Front-end
 
-The front-end will be a simple React single-page-app (SPA).
+The front-end will be a simple React single-page-app (SPA). We may support live search.
