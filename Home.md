@@ -46,9 +46,8 @@ Overview
 ---
 graph LR;
   A[User]<-->B[Browser];
-  B<-.gRPC/Internet.->C[API];
-  C<-->D[ProductAPI];
-  D<-->E[ProductDB];
+  B<-.gRPC/Internet.->C[ProductAPI];
+  C<-->D[ProductDB];
 ```
 
 ## RPC framework
